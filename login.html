@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Roshani</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f4f5f7;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: #183b56;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #183b56;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .primary-btn {
+            background: #183b56;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #244f70;
+        }
+
+        .google-btn {
+            background: white;
+            border: 1px solid #ddd;
+            color: #333;
+            margin-top: 15px;
+        }
+
+        .google-btn:hover {
+            background: #f7f7f7;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 22px 0;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #ddd;
+        }
+
+        .switch {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .switch a {
+            color: #183b56;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        #message {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #183b56;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        @media(max-width: 480px) {
+            .login-container {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">ROSHANI</div>
+
+    <h2 id="heading">Welcome Back!</h2>
+
+    <p class="subtitle" id="subtitle">
+        Sign in to continue to Roshani
+    </p>
+
+    <form id="auth-form">
+
+        <div class="field">
+            <label>Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label>Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                minlength="6"
+                required
+            >
+        </div>
+
+        <button type="submit" class="primary-btn" id="submit-btn">
+            Sign In
+        </button>
+
+    </form>
+
+    <div class="divider">OR</div>
+
+    <button class="google-btn" id="google-login" type="button">
+        <span style="color:#4285F4;font-weight:bold;">G</span>
+        &nbsp; Continue with Google
+    </button>
+
+    <p class="switch">
+        <span id="switch-text">Don't have an account?</span>
+        <a href="#" id="switch-mode">Sign Up</a>
+    </p>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <div id="user-section" class="hidden">
+        <p id="user-email" style="text-align:center;margin-top:15px;"></p>
+        <button id="logout-btn" class="primary-btn"
+                style="margin-top:15px;">
+            Logout
+        </button>
+    </div>
+
+    <a href="index.html" class="back-link">
+        ← Back to Home
+    </a>
+
+</div>
+
+<!-- Supabase JavaScript CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+<!-- Reuse existing Supabase connection -->
+<script src="js/supabase.js"></script>
+
+<script>
+    const supabaseClient = window.supabaseClient;
+
+    if (!supabaseClient) {
+        throw new Error("Supabase client not initialized. Check js/supabase.js");
+    }
+
+    let isSignup = false;
+
+    const form = document.getElementById("auth-form");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const message = document.getElementById("message");
+
+    function showMessage(text, success = false) {
+        message.textContent = text;
+        message.style.color = success ? "green" : "red";
+    }
+
+    // Switch between Login and Signup
+    document.getElementById("switch-mode").addEventListener("click", (e) => {
+        e.preventDefault();
+
+        isSignup = !isSignup;
+
+        document.getElementById("heading").textContent =
+            isSignup ? "Create Account" : "Welcome Back!";
+
+        document.getElementById("subtitle").textContent =
+            isSignup ? "Create your Roshani account" :
+            "Sign in to continue to Roshani";
+
+        document.getElementById("submit-btn").textContent =
+            isSignup ? "Create Account" : "Sign In";
+
+        document.getElementById("switch-text").textContent =
+            isSignup ? "Already have an account?" :
+            "Don't have an account?";
+
+        document.getElementById("switch-mode").textContent =
+            isSignup ? "Sign In" : "Sign Up";
+
+        showMessage("");
+    });
+
+    // Email Login and Signup
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const userEmail = email.value.trim();
+        const userPassword = password.value;
+
+        const submitButton = document.getElementById("submit-btn");
+        submitButton.disabled = true;
+        submitButton.textContent = "Please wait...";
+
+        try {
+            let result;
+
+            if (isSignup) {
+                result = await supabaseClient.auth.signUp({
+                    email: userEmail,
+                    password: userPassword,
+                    options: {
+                        emailRedirectTo: window.location.href.split("?")[0]
+                    }
+                });
+            } else {
+                result = await supabaseClient.auth.signInWithPassword({
+                    email: userEmail,
+                    password: userPassword
+                });
+            }
+
+            if (result.error) throw result.error;
+
+            if (isSignup && !result.data.session) {
+                showMessage(
+                    "Account created! Please check your email to verify your account.",
+                    true
+                );
+            } else {
+                showMessage("Authentication successful!", true);
+                updateUser(result.data.user);
+            }
+
+        } catch (error) {
+            showMessage(error.message);
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = isSignup ? "Create Account" : "Sign In";
+        }
+    });
+
+    // Google Login
+    document.getElementById("google-login")
+        .addEventListener("click", async () => {
+            const googleButton = document.getElementById("google-login");
+            googleButton.disabled = true;
+            showMessage("Redirecting to Google...", true);
+
+            try {
+                const { error } = await supabaseClient.auth.signInWithOAuth({
+                    provider: "google",
+                    options: {
+                        redirectTo: window.location.href.split(/[?#]/)[0]
+                    }
+                });
+
+                if (error) throw error;
+            } catch (error) {
+                showMessage(error.message);
+                googleButton.disabled = false;
+            }
+        });
+
+    // Display logged-in user
+    function updateUser(user) {
+        if (user) {
+            document.getElementById("auth-form").classList.add("hidden");
+            document.querySelector(".divider").classList.add("hidden");
+            document.getElementById("google-login").classList.add("hidden");
+            document.querySelector(".switch").classList.add("hidden");
+
+            document.getElementById("user-section").classList.remove("hidden");
+            document.getElementById("user-email").textContent =
+                "Logged in as: " + user.email;
+        }
+    }
+
+    // Check existing session and listen for authentication changes
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (session?.user) {
+            updateUser(session.user);
+        }
+    });
+
+    // Logout
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+            showMessage(error.message);
+        } else {
+            window.location.reload();
+        }
+    });
+
+</script>
+
+</body>
+</html>

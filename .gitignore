@@ -1,0 +1,15 @@
+# Vercel
+.vercel
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & env
+*.log
+.env
+.env.*
+
+# Dependencies (none needed, safe default)
+node_modules/

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64" role="img" aria-label="Roshani Technologies Pvt Ltd">
+  <rect x="2" y="8" width="48" height="48" rx="12" fill="#1d293d" stroke="#364154" stroke-width="1.2"/>
+  <path d="M14 40 L26 18 L38 40 Z" fill="none" stroke="#f7f4ee" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M19 40 L26 27 L33 40" fill="none" stroke="#f59e6b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="26" cy="18" r="3" fill="#ea580c"/>
+  <line x1="12" y1="45" x2="40" y2="45" stroke="#f59e6b" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+  <text x="64" y="34" font-family="'Fraunces', Georgia, serif" font-size="25" font-weight="700" fill="#ffffff" letter-spacing="-0.5">Roshani</text>
+  <text x="65" y="50" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10.2" font-weight="700" fill="#b7c1d2" letter-spacing="2.1">TECHNOLOGIES PVT LTD</text>
+</svg>

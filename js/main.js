@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   var doc = document;
-  var supabaseUrl = 'https://kmjpismqcaiydoczoixy.supabase.co';
-  var supabasePublishableKey = 'sb_publishable_uJS9YmTm7Iv6w5sAm-fgww_AvHpo5iL';
+  var supabaseUrl = 'https://xuzbxpygskbtnbnyfyrk.supabase.co';
+  var supabasePublishableKey = 'sb_publishable_V1kdfwOdqRH-iUxbUUzUGA_IeyhlOpf';
   var supabaseTable = 'website_submissions';
   doc.documentElement.classList.add('js');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

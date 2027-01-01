@@ -1,8 +1,8 @@
 (function () {
   'use strict';
 
-  var projectUrl = 'https://kmjpismqcaiydoczoixy.supabase.co';
-  var publishableKey = 'sb_publishable_uJS9YmTm7Iv6w5sAm-fgww_AvHpo5iL';
+  var projectUrl = 'https://xuzbxpygskbtnbnyfyrk.supabase.co';
+  var publishableKey = 'sb_publishable_V1kdfwOdqRH-iUxbUUzUGA_IeyhlOpf';
 
   if (!window.supabase || typeof window.supabase.createClient !== 'function') {
     console.error('Supabase SDK failed to load.');

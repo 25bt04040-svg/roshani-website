@@ -35,7 +35,7 @@ The Login link in the site navigation opens this page.
 
 To enable Google sign-in, configure the Google provider in Supabase:
 1. In Google Cloud Console, create an OAuth client ID for a web application and add
-   `https://kmjpismqcaiydoczoixy.supabase.co/auth/v1/callback` as an authorized redirect URI.
+   `https://xuzbxpygskbtnbnyfyrk.supabase.co/auth/v1/callback` as an authorized redirect URI.
 2. In Supabase, open **Authentication → Providers → Google**, enable the provider, and enter the
    Google client ID and client secret.
 3. In **Authentication → URL Configuration**, set the deployed website URL as the Site URL and

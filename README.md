@@ -22,8 +22,8 @@ the Supabase project URL and browser-safe publishable key. The key is intended f
 use; never put a Supabase secret/service-role key in frontend code.
 
 Run `supabase-setup.sql` in the Supabase SQL Editor to create the table and configure
-Row Level Security for anonymous inserts. Each submission stores the form name in
-`form_type`, all submitted fields in the `data` JSONB column, and gets a generated
+Row Level Security for anonymous inserts. Each submission stores `form_type`, separate columns
+(`full_name`, `phone`, `email`, `interested_in`, `course`, `city`, `message`), and a generated
 `created_at` timestamp. Keep select access disabled for anonymous users.
 
 To use a different backend for an individual form, set its `data-endpoint` attribute;

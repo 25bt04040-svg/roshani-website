@@ -164,7 +164,13 @@
       var submitUrl = endpoint || supabaseUrl.replace(/\/+$/, '') + '/rest/v1/' + supabaseTable;
       var payload = isSupabase ? {
         form_type: form.getAttribute('data-subject') || 'Website enquiry',
-        data: data
+        full_name: (data.full_name || '').trim() || null,
+        phone: (data.phone || '').trim() || null,
+        email: (data.email || '').trim() || null,
+        interested_in: (data.interested_in || '').trim() || null,
+        course: (data.course || '').trim() || null,
+        city: (data.city || '').trim() || null,
+        message: (data.message || '').trim() || null
       } : data;
       var headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
       if (isSupabase) {
